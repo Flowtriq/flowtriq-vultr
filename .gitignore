@@ -1,0 +1,7 @@
+*.pkr.hcl.lock.hcl
+packer_cache/
+crash.log
+*.auto.pkrvars.hcl
+.env
+*.pem
+*.key

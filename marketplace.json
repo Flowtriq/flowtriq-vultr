@@ -1,0 +1,14 @@
+{
+  "name": "Flowtriq DDoS Detection",
+  "description": "Real-time DDoS detection and auto-mitigation. Sub-second detection, automatic firewall rules, BGP FlowSpec, PCAP capture. $9.99/node/month.",
+  "version": "1.0.0",
+  "support_url": "https://flowtriq.com/docs",
+  "support_email": "support@flowtriq.com",
+  "homepage_url": "https://flowtriq.com",
+  "categories": ["security", "networking", "monitoring"],
+  "os_requirements": {
+    "base_image": "Ubuntu 24.04 LTS",
+    "min_ram_mb": 512,
+    "min_disk_gb": 10
+  }
+}

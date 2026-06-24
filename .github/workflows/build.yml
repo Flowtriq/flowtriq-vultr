@@ -1,0 +1,48 @@
+name: Validate Packer Template
+
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Packer
+        uses: hashicorp/setup-packer@main
+        with:
+          version: latest
+
+      - name: Init Packer plugins
+        working-directory: packer
+        run: packer init vultr.pkr.hcl
+
+      - name: Validate Packer template
+        working-directory: packer
+        run: packer validate vultr.pkr.hcl
+        env:
+          VULTR_API_KEY: "validation-only"
+
+      - name: Lint shell scripts
+        run: |
+          sudo apt-get install -y shellcheck
+          shellcheck scripts/install.sh
+          shellcheck scripts/first-boot.sh
+
+      - name: Validate marketplace.json
+        run: |
+          python3 -c "
+          import json, sys
+          with open('marketplace.json') as f:
+              data = json.load(f)
+          required = ['name', 'description', 'support_url', 'support_email']
+          missing = [k for k in required if k not in data]
+          if missing:
+              print(f'Missing required fields: {missing}')
+              sys.exit(1)
+          print('marketplace.json is valid')
+          "
