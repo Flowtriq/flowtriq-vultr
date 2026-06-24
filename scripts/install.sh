@@ -20,8 +20,9 @@ pip install ftagent --break-system-packages
 # Create config directory
 mkdir -p /etc/ftagent
 
-# Enable the systemd service so it starts on boot
-systemctl enable ftagent.service || true
+# Install the systemd service unit and enable it for boot
+ftagent --install-service
+systemctl enable ftagent.service
 
 # Clean up for a smaller snapshot image
 apt-get clean

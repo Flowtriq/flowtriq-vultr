@@ -20,13 +20,14 @@ sudo ftagent --setup
 
 ## Automatic Setup via User-Data
 
-If you want to skip the interactive setup, pass your API key via Vultr user-data when deploying:
+If you want to skip the interactive setup, pass your API key and node UUID via Vultr user-data when deploying:
 
 ```
 FLOWTRIQ_API_KEY=your-api-key-here
+FLOWTRIQ_NODE_UUID=your-node-uuid-here
 ```
 
-The first-boot script picks this up and configures ftagent automatically.
+Both values are required. Get them from your [Flowtriq dashboard](https://flowtriq.com). The first-boot script writes the config and starts ftagent automatically.
 
 ## What's Included in the Image
 
