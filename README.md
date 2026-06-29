@@ -1,5 +1,7 @@
 # Flowtriq DDoS Detection Agent for Vultr Marketplace
 
+> **[Integration Guide](https://flowtriq.com/integrations/vultr)** | **[Documentation](https://flowtriq.com/docs)** | **[Sign Up](https://flowtriq.com/signup)**
+
 One-click deployment of the Flowtriq DDoS detection agent on Vultr. Deploy a server from this Marketplace image, run `ftagent --setup`, and your node is connected to your Flowtriq dashboard within seconds.
 
 ## What is Flowtriq?
@@ -27,7 +29,7 @@ FLOWTRIQ_API_KEY=your-api-key-here
 FLOWTRIQ_NODE_UUID=your-node-uuid-here
 ```
 
-Both values are required. Get them from your [Flowtriq dashboard](https://flowtriq.com). The first-boot script writes the config and starts ftagent automatically.
+Both values are required. Get them from your [Flowtriq dashboard](https://flowtriq.com/dashboard). The first-boot script writes the config and starts ftagent automatically.
 
 ## What's Included in the Image
 
@@ -66,3 +68,11 @@ marketplace.json               Vultr Marketplace app metadata
 ## Documentation
 
 Full documentation: [flowtriq.com/docs](https://flowtriq.com/docs)
+
+## Get Started
+
+Start your free 14-day trial at [flowtriq.com/signup](https://flowtriq.com/signup).
+
+---
+
+Built by [Flowtriq](https://flowtriq.com) - Real-time DDoS detection and mitigation.
