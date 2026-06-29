@@ -15,7 +15,7 @@ apt-get install -y --no-install-recommends \
   jq
 
 # Install ftagent from PyPI
-pip install ftagent --break-system-packages
+pip3 install ftagent --break-system-packages
 
 # Create config directory
 mkdir -p /etc/ftagent
